@@ -1,68 +1,114 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: IndianPinCodes
-Version: 0.0.4
-Summary: A package for fetching details for the pincode provided
-Home-page: https://github.com/LpCodes/Pincode-Details
-Author: Lpcodes
+Version: 0.0.8
+Summary: A modern, robust Python package to effortlessly fetch detailed Indian postal PIN code information, post offices, regions, and delivery status via official postal APIs.
+Author: LpCodes
+License-Expression: MIT
+Project-URL: Homepage, https://github.com/LpCodes/Pincode-Details
+Project-URL: Repository, https://github.com/LpCodes/Pincode-Details
 Project-URL: Bug Tracker, https://github.com/LpCodes/Pincode-Details/issues
+Keywords: india,indian,pincode,postal,pin,codes,postoffice,delivery
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Intended Audience :: Developers
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Programming Language :: Python :: 3
-Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
 Classifier: Operating System :: OS Independent
-Requires-Python: >=3.6
+Requires-Python: >=3.8
 Description-Content-Type: text/markdown
+Requires-Dist: requests>=2.20.0
 
-![PyPI - Downloads](https://img.shields.io/pypi/dm/IndianPinCodes?style=for-the-badge) ![GitHub last commit](https://img.shields.io/github/last-commit/LpCodes/Pincode-Details?style=for-the-badge)    ![PyPI](https://img.shields.io/pypi/v/IndianPinCodes?style=for-the-badge)
+<div align="center">
 
+# Indian Postal PIN Code Details :postbox:
 
-# Indian Postal PIN Code Details
+A robust, modern, and lightning-fast Python package to query and fetch detailed Indian postal PIN code information, post offices, regions, circles, and districts via reliable postal APIs.
 
-A simple package to fetch Indian PINCODE Details
+[![PyPI - Version](https://img.shields.io/pypi/v/IndianPinCodes?style=for-the-badge&color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/IndianPinCodes/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/IndianPinCodes?style=for-the-badge&logo=python&logoColor=white)](https://pypi.org/project/IndianPinCodes/)
+[![Downloads](https://static.pepy.tech/personalized-badge/indianpincodes?period=total&units=none&left_color=grey&right_color=green&left_text=Downloads&style=for-the-badge)](https://pepy.tech/project/indianpincodes)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![GitHub last commit](https://img.shields.io/github/last-commit/LpCodes/Pincode-Details?style=for-the-badge&logo=github)](https://github.com/LpCodes/Pincode-Details)
 
+</div>
 
-## Installation
+---
+
+## Features :sparkles:
+
+- **Comprehensive Data**: Instantly fetches post office names, districts, states, regions, divisions, circles, and blocks.
+- **Robust Error Handling**: Handles network timeouts, invalid pincodes, and unexpected API payloads gracefully.
+- **Type-Hinted**: Fully typed functions for seamless integration with modern IDEs and type checkers (`mypy`).
+- **Zero Heavy Dependencies**: Relies solely on the reliable `requests` library.
+
+---
+
+## Installation :computer:
+
+Install the package cleanly using pip:
 
 ```bash
 pip install IndianPinCodes
 ```
-    
-    
-## Usage/Examples
 
-```
+---
+
+## Usage / Examples :bulb:
+
+```python
 from IndianPinCodes import getpin
 
-getpin(110001)
+# Fetch information using an integer or string pincode
+post_offices = getpin(110001)
 
-Info for Pincode 110001 is as follows 
-
-Name --> Supreme Court
-
-Region --> Delhi
-
-District --> Central Delhi
-
-Division --> New Delhi Central
-
-Region --> Delhi
-
-Block --> New Delhi
-
-Circle --> Delhi
-
-State --> Delhi
-
+if post_offices:
+    for office in post_offices:
+        print(f"Name: {office.get('Name')}")
+        print(f"District: {office.get('District')}")
+        print(f"State: {office.get('State')}")
+        print("-" * 30)
 ```
 
-## Authors
+### Output Example:
+```text
+Name --> Supreme Court
+Region --> Delhi
+District --> Central Delhi
+Division --> New Delhi Central
+Block --> New Delhi
+Circle --> Delhi
+State --> Delhi
+------------------------------
+```
 
-- [@LpCodes](https://github.com/LpCodes)
+---
 
+## API Reference :bookmark_tabs:
 
-## License
+### `getpin(pincode: int | str) -> Optional[List[Dict[str, Any]]]`
 
-[MIT](https://choosealicense.com/licenses/mit/)
+- **Parameters**: `pincode` (int or string representing the 6-digit Indian postal pin code)
+- **Returns**: A list of dictionaries containing post office details matching the PIN code, or `None` if invalid/not found.
 
-## Contributing
+---
 
-Contributions are always welcome!
+## Author :busts_in_silhouette:
 
+- **LpCodes** - [GitHub Profile](https://github.com/LpCodes)
+
+---
+
+## License :page_facing_up:
+
+This project is licensed under the terms of the [MIT License](https://choosealicense.com/licenses/mit/).
+
+---
+
+## Contributing :raised_hands:
+
+Contributions, issues, and feature requests are welcome! Feel free to check out the [issues page](https://github.com/LpCodes/Pincode-Details/issues).

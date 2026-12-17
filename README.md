@@ -1,67 +1,89 @@
-[![Downloads](https://static.pepy.tech/personalized-badge/indianpincodes?period=total&units=none&left_color=grey&right_color=green&left_text=Downloads)](https://pepy.tech/project/indianpincodes)
-![GitHub last commit](https://img.shields.io/github/last-commit/LpCodes/Pincode-Details?style=for-the-badge)    ![PyPI](https://img.shields.io/pypi/v/IndianPinCodes?style=for-the-badge)
+<div align="center">
 
 # Indian Postal PIN Code Details :postbox:
 
-A simple package to fetch Indian PINCODE Details
+A robust, modern, and lightning-fast Python package to query and fetch detailed Indian postal PIN code information, post offices, regions, circles, and districts via reliable postal APIs.
+
+[![PyPI - Version](https://img.shields.io/pypi/v/IndianPinCodes?style=for-the-badge&color=blue&logo=pypi&logoColor=white)](https://pypi.org/project/IndianPinCodes/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/IndianPinCodes?style=for-the-badge&logo=python&logoColor=white)](https://pypi.org/project/IndianPinCodes/)
+[![Downloads](https://static.pepy.tech/personalized-badge/indianpincodes?period=total&units=none&left_color=grey&right_color=green&left_text=Downloads&style=for-the-badge)](https://pepy.tech/project/indianpincodes)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![GitHub last commit](https://img.shields.io/github/last-commit/LpCodes/Pincode-Details?style=for-the-badge&logo=github)](https://github.com/LpCodes/Pincode-Details)
+
+</div>
+
+---
+
+## Features :sparkles:
+
+- **Comprehensive Data**: Instantly fetches post office names, districts, states, regions, divisions, circles, and blocks.
+- **Robust Error Handling**: Handles network timeouts, invalid pincodes, and unexpected API payloads gracefully.
+- **Type-Hinted**: Fully typed functions for seamless integration with modern IDEs and type checkers (`mypy`).
+- **Zero Heavy Dependencies**: Relies solely on the reliable `requests` library.
+
+---
 
 ## Installation :computer:
+
+Install the package cleanly using pip:
 
 ```bash
 pip install IndianPinCodes
 ```
 
-## Usage/Examples :bulb:
+---
 
-```
+## Usage / Examples :bulb:
+
+```python
 from IndianPinCodes import getpin
 
-getpin(110001)
+# Fetch information using an integer or string pincode
+post_offices = getpin(110001)
 
-Info for Pincode 110001 is as follows 
-
-Name --> Supreme Court
-
-Region --> Delhi
-
-District --> Central Delhi
-
-Division --> New Delhi Central
-
-Region --> Delhi
-
-Block --> New Delhi
-
-Circle --> Delhi
-
-State --> Delhi
-
+if post_offices:
+    for office in post_offices:
+        print(f"Name: {office.get('Name')}")
+        print(f"District: {office.get('District')}")
+        print(f"State: {office.get('State')}")
+        print("-" * 30)
 ```
 
-## Authors :busts_in_silhouette:
+### Output Example:
+```text
+Name --> Supreme Court
+Region --> Delhi
+District --> Central Delhi
+Division --> New Delhi Central
+Block --> New Delhi
+Circle --> Delhi
+State --> Delhi
+------------------------------
+```
 
-- [@LpCodes](https://github.com/LpCodes)
+---
+
+## API Reference :bookmark_tabs:
+
+### `getpin(pincode: int | str) -> Optional[List[Dict[str, Any]]]`
+
+- **Parameters**: `pincode` (int or string representing the 6-digit Indian postal pin code)
+- **Returns**: A list of dictionaries containing post office details matching the PIN code, or `None` if invalid/not found.
+
+---
+
+## Author :busts_in_silhouette:
+
+- **LpCodes** - [GitHub Profile](https://github.com/LpCodes)
+
+---
 
 ## License :page_facing_up:
 
-[MIT](https://choosealicense.com/licenses/mit/)
+This project is licensed under the terms of the [MIT License](https://choosealicense.com/licenses/mit/).
+
+---
 
 ## Contributing :raised_hands:
 
-If you would like to contribute to this project, I welcome your input! Feel free to submit pull requests for bug fixes, feature additions, or any improvements you think would benefit the project.
-
-### Improving Documentation
-
-If you notice areas of the documentation that can be enhanced or rewritten for better clarity, I encourage you to:
-
-1. Fork the repository.
-2. Create a new branch for your changes: `git checkout -b improve-documentation`.
-3. Make your changes and commit them: `git commit -m 'Improve documentation'`.
-4. Push to the branch: `git push origin improve-documentation`.
-5. Open a pull request and describe the changes you've made.
-
-### Suggestions for Improvement
-
-If you have suggestions for the README or any other part of the project, but you're not sure how to implement them, you can also open an issue to discuss your ideas.
-
-I appreciate your contributions and efforts to make this  better!
+Contributions, issues, and feature requests are welcome! Feel free to check out the [issues page](https://github.com/LpCodes/Pincode-Details/issues).

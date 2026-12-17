@@ -1,3 +1,36 @@
 [build-system]
-requires = ["setuptools>=42"]
+requires = ["setuptools>=61.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "IndianPinCodes"
+version = "0.0.8"
+description = "A modern, robust Python package to effortlessly fetch detailed Indian postal PIN code information, post offices, regions, and delivery status via official postal APIs."
+readme = "README.md"
+authors = [
+    { name = "LpCodes" }
+]
+license = "MIT"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+keywords = ["india", "indian", "pincode", "postal", "pin", "codes", "postoffice", "delivery"]
+dependencies = [
+    "requests>=2.20.0"
+]
+requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://github.com/LpCodes/Pincode-Details"
+Repository = "https://github.com/LpCodes/Pincode-Details"
+"Bug Tracker" = "https://github.com/LpCodes/Pincode-Details/issues"
