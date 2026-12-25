@@ -1,5 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
 
-/test.py
-/.idea
-/IndianPinCodes.egg-info
-test.py
+# IDEs
+.idea/
+.vscode/
+
+# Build
+dist/
+build/
+*.egg-info/
